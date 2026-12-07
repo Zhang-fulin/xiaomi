@@ -3,7 +3,7 @@
 // ========================
 
 /** 买入成本 (HKD) */
-export const DEFAULT_COST_PRICE = 41.186;
+export const DEFAULT_COST_PRICE = 41.098;
 
 /** 持股数 (股) */
 export const DEFAULT_SHARE_COUNT = 28400;
