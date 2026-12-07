@@ -8,9 +8,23 @@
   padding: 0;
 }
 
+html {
+  /* 禁止 iOS 横屏时自动放大字号 */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   background-color: #121212;
   min-height: 100vh;
+  min-height: 100dvh;
+  /* 避免移动端横向橡皮筋滚动露出黑边 */
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+  /* 去掉移动端点击时的灰色高亮块 */
+  -webkit-tap-highlight-color: transparent;
+  /* 适配刘海屏 / 灵动岛安全区 */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
 input[type=number]::-webkit-inner-spin-button,
@@ -36,4 +50,12 @@ input[type=number] {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #777;
+}
+
+/* 移动端：隐藏滚动条但保留滑动能力 */
+@media (max-width: 899px) {
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
 }

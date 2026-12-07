@@ -77,9 +77,10 @@ export default function App() {
         sx={{
           display: 'flex',
           justifyContent: 'center',
-          alignItems: 'center',
+          // 手机端从顶部开始排布，避免内容超高时顶部被裁切
+          alignItems: { xs: 'flex-start', md: 'center' },
           minHeight: '100vh',
-          p: 3,
+          p: { xs: 0, sm: 3 },
         }}
       >
         <Box
@@ -88,9 +89,11 @@ export default function App() {
             width: '100%',
             maxWidth: 1400,
             bgcolor: '#1e1e1e',
-            borderRadius: 2.5,
-            boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
-            p: 4,
+            // 手机端贴边全屏，平板/桌面保持卡片圆角
+            borderRadius: { xs: 0, sm: 2.5 },
+            boxShadow: { xs: 'none', sm: '0 10px 30px rgba(0,0,0,0.5)' },
+            p: { xs: 2, sm: 4 },
+            // 底部安全区已由 index.css 的 body padding 统一处理，这里不再重复
           }}
         >
           <Tooltip title="刷新页面">
@@ -98,13 +101,16 @@ export default function App() {
               onClick={() => location.reload()}
               sx={{
                 position: 'absolute',
-                top: 24,
-                right: 24,
+                top: { xs: 10, sm: 24 },
+                right: { xs: 10, sm: 24 },
                 bgcolor: '#2a2a2a',
                 border: '1px solid #333',
                 borderRadius: 2.5,
                 color: '#9e9e9e',
                 zIndex: 10,
+                // 手机端放大点击热区
+                width: { xs: 36, sm: 30 },
+                height: { xs: 36, sm: 30 },
                 '&:hover': { color: '#e0e0e0', borderColor: '#ff6700', bgcolor: '#333' },
               }}
               size="small"
@@ -115,9 +121,25 @@ export default function App() {
 
           <Header marketData={marketData} currentPrice={currentPrice} shareCount={shareCount} exchangeRate={exchangeRate} />
 
-          <Box sx={{ display: 'flex', gap: 4, alignItems: 'stretch' }}>
+          <Box
+            sx={{
+              display: 'flex',
+              // 手机端纵向堆叠，桌面端左右分栏
+              flexDirection: { xs: 'column', md: 'row' },
+              gap: { xs: 2.5, md: 4 },
+              alignItems: 'stretch',
+            }}
+          >
             {/* 左侧面板 */}
-            <Box sx={{ width: 420, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 2.5 }}>
+            <Box
+              sx={{
+                width: { xs: '100%', md: 420 },
+                flexShrink: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 2.5,
+              }}
+            >
               <ResultsPanel results={results} />
               <InputForm
                 currentPrice={currentPrice}

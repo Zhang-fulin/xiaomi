@@ -24,7 +24,8 @@ interface InputFormProps {
 
 const inputSx = {
   '& .MuiInputBase-root': { bgcolor: '#2a2a2a', borderRadius: 2.5 },
-  '& .MuiInputBase-input': { color: '#e0e0e0', fontSize: 13 },
+  // 手机端字号 >= 16px，避免 iOS 点击输入框时自动放大页面
+  '& .MuiInputBase-input': { color: '#e0e0e0', fontSize: { xs: 16, sm: 13 } },
   '& .MuiOutlinedInput-notchedOutline': { borderColor: '#333' },
   '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: '#ff6700' },
   '& .Mui-focused .MuiOutlinedInput-notchedOutline': {
@@ -37,7 +38,7 @@ const inputSx = {
 
 const priceInputSx = {
   ...inputSx,
-  '& .MuiInputBase-input': { color: '#ff6700', fontWeight: 700, fontSize: 15 },
+  '& .MuiInputBase-input': { color: '#ff6700', fontWeight: 700, fontSize: { xs: 16, sm: 15 } },
 };
 
 function useNumberInput(value: number, onChange: (v: number) => void, onEmptyBlur?: () => void) {
@@ -136,7 +137,12 @@ export function InputForm({
 
   const RefreshBtn = ({ spinning, onClick }: { spinning: boolean; onClick: () => void }) => (
     <InputAdornment position="end">
-      <IconButton size="small" onClick={onClick} sx={{ color: '#448aff' }}>
+      <IconButton
+        size="small"
+        onClick={onClick}
+        // 手机端放大点击热区
+        sx={{ color: '#448aff', p: { xs: 1, sm: 0.5 } }}
+      >
         <RefreshIcon fontSize="inherit" sx={spinSx(spinning)} />
       </IconButton>
     </InputAdornment>
@@ -152,8 +158,9 @@ export function InputForm({
     <Box
       sx={{
         display: 'grid',
-        gridTemplateColumns: '1fr 1fr',
-        gap: 2,
+        // 手机端单列，标签更完整；平板及以上双列
+        gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+        gap: { xs: 1.75, sm: 2 },
       }}
     >
       <TextField
@@ -165,7 +172,7 @@ export function InputForm({
         onFocus={price.handleFocus}
         onBlur={price.handleBlur}
         slotProps={{
-          htmlInput: { step: 0.01, min: 0.01, max: 500 },
+          htmlInput: { step: 0.01, min: 0.01, max: 500, inputMode: 'decimal' },
           input: {
             endAdornment: (
               <>
@@ -187,7 +194,7 @@ export function InputForm({
         onFocus={rate.handleFocus}
         onBlur={rate.handleBlur}
         slotProps={{
-          htmlInput: { step: 0.0001, max: 500 },
+          htmlInput: { step: 0.0001, max: 500, inputMode: 'decimal' },
           input: { endAdornment: <RefreshBtn spinning={rateSpinning} onClick={handleRefreshRate} /> },
         }}
         sx={inputSx}
@@ -201,7 +208,7 @@ export function InputForm({
         onChange={shares.handleChange}
         onFocus={shares.handleFocus}
         onBlur={shares.handleBlur}
-        slotProps={{ htmlInput: { step: 100, max: 100000 } }}
+        slotProps={{ htmlInput: { step: 100, max: 100000, inputMode: 'numeric' } }}
         sx={inputSx}
       />
 
@@ -213,7 +220,7 @@ export function InputForm({
         onChange={cost.handleChange}
         onFocus={cost.handleFocus}
         onBlur={cost.handleBlur}
-        slotProps={{ htmlInput: { step: 0.001, max: 500 } }}
+        slotProps={{ htmlInput: { step: 0.001, max: 500, inputMode: 'decimal' } }}
         sx={inputSx}
       />
 
@@ -225,7 +232,7 @@ export function InputForm({
         onChange={monthly.handleChange}
         onFocus={monthly.handleFocus}
         onBlur={monthly.handleBlur}
-        slotProps={{ htmlInput: { step: 1000, max: 50000 } }}
+        slotProps={{ htmlInput: { step: 1000, max: 50000, inputMode: 'numeric' } }}
         sx={inputSx}
       />
 
@@ -237,7 +244,7 @@ export function InputForm({
         onChange={target.handleChange}
         onFocus={target.handleFocus}
         onBlur={target.handleBlur}
-        slotProps={{ htmlInput: { step: 10000, max: 10000000 } }}
+        slotProps={{ htmlInput: { step: 10000, max: 10000000, inputMode: 'numeric' } }}
         sx={inputSx}
       />
     </Box>
