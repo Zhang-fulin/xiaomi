@@ -13,7 +13,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="小米集团" />
 
-    <!-- iOS 主屏幕图标：必须是不透明 PNG，Safari 不认 SVG；透明处会被填黑，故用深色满铺底 -->
+    <!-- iOS 主屏幕图标：必须是不透明 PNG（Safari 不认 SVG，且会把透明处填黑）。
+         系统会自己套圆角遮罩，所以源文件直接满铺橙底即可，不要预留圆角或加底色衬边 -->
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- 浏览器标签页图标 -->
